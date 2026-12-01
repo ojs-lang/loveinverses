@@ -1,0 +1,86 @@
+import { useEffect, useState } from "react";
+import { PenLine, Plus } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import type { Poem } from "@/lib/poems";
+
+type PoemEditorProps = {
+  poem?: Poem;
+  onSave: (poem: Omit<Poem, "id"> & { id?: string }) => void;
+};
+
+export function PoemEditor({ poem, onSave }: PoemEditorProps) {
+  const [open, setOpen] = useState(false);
+  const [title, setTitle] = useState(poem?.title ?? "");
+  const [date, setDate] = useState(poem?.date ?? new Date().toISOString().slice(0, 10));
+  const [body, setBody] = useState(poem?.body ?? "");
+
+  useEffect(() => {
+    if (!open) return;
+    setTitle(poem?.title ?? "");
+    setDate(poem?.date ?? new Date().toISOString().slice(0, 10));
+    setBody(poem?.body ?? "");
+  }, [open, poem]);
+
+  const submit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!title.trim() || !body.trim()) return;
+    const savedPoem = { title: title.trim(), date, body: body.trim() };
+    onSave(poem ? { ...savedPoem, id: poem.id } : savedPoem);
+    setOpen(false);
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
+        <Button
+          variant={poem ? "outline" : "default"}
+          size={poem ? "sm" : "lg"}
+          className={poem ? "border-primary/25 bg-transparent" : "h-12 rounded-full px-5 shadow-sm active:scale-95"}
+        >
+          {poem ? <PenLine aria-hidden="true" /> : <Plus aria-hidden="true" />}
+          {poem ? "Edit poem" : "New poem"}
+        </Button>
+      </DialogTrigger>
+      <DialogContent className="max-h-[92dvh] w-[calc(100%-2rem)] overflow-y-auto rounded-xl border-border bg-card p-5 sm:max-w-lg">
+        <DialogHeader className="text-left">
+          <DialogTitle className="text-xl text-foreground">{poem ? "Edit this poem" : "Write a new poem"}</DialogTitle>
+          <DialogDescription>Keep a new piece of your heart in the collection.</DialogDescription>
+        </DialogHeader>
+        <form className="space-y-4" onSubmit={submit}>
+          <label className="block space-y-1.5 text-sm font-medium">
+            Title
+            <Input value={title} onChange={(event) => setTitle(event.target.value)} placeholder="A title for your poem" required />
+          </label>
+          <label className="block space-y-1.5 text-sm font-medium">
+            Date written
+            <Input type="date" value={date} onChange={(event) => setDate(event.target.value)} required />
+          </label>
+          <label className="block space-y-1.5 text-sm font-medium">
+            Poem
+            <Textarea
+              value={body}
+              onChange={(event) => setBody(event.target.value)}
+              placeholder="Write from the heart…"
+              className="min-h-64 resize-y leading-7"
+              required
+            />
+          </label>
+          <DialogFooter className="pt-2">
+            <Button type="submit" className="h-11 active:scale-[0.98]">Save poem</Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+}

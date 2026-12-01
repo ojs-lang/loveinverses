@@ -1,0 +1,101 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-love: var(--love);
+  --color-love-soft: var(--love-soft);
+}
+
+:root {
+  --radius: 0.5rem;
+  --background: oklch(0.965 0.018 83);
+  --foreground: oklch(0.27 0.035 153);
+  --card: oklch(0.992 0.009 82);
+  --card-foreground: oklch(0.27 0.035 153);
+  --popover: oklch(0.992 0.009 82);
+  --popover-foreground: oklch(0.27 0.035 153);
+  --primary: oklch(0.34 0.085 151);
+  --primary-foreground: oklch(0.985 0.012 86);
+  --secondary: oklch(0.91 0.032 86);
+  --secondary-foreground: oklch(0.3 0.055 151);
+  --muted: oklch(0.925 0.02 82);
+  --muted-foreground: oklch(0.5 0.035 116);
+  --accent: oklch(0.87 0.05 142);
+  --accent-foreground: oklch(0.27 0.06 151);
+  --destructive: oklch(0.58 0.2 28);
+  --destructive-foreground: oklch(0.98 0.01 80);
+  --border: oklch(0.82 0.04 111);
+  --input: oklch(0.82 0.04 111);
+  --ring: oklch(0.45 0.09 151);
+  --love: oklch(0.62 0.18 18);
+  --love-soft: oklch(0.9 0.07 20);
+}
+
+@keyframes float-love {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-5deg); }
+  50% { transform: translate3d(0, -12px, 0) rotate(6deg); }
+}
+
+@keyframes heart-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.45) rotate(10deg); }
+  100% { transform: scale(1); }
+}
+
+@utility love-float {
+  animation: float-love var(--float-speed, 5s) ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+
+@utility heart-pop {
+  animation: heart-pop 450ms ease-out;
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { background-color: var(--color-background); }
+  body {
+    min-width: 320px;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    letter-spacing: 0;
+  }
+  button, a { -webkit-tap-highlight-color: transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
