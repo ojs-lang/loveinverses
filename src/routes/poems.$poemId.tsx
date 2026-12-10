@@ -62,7 +62,7 @@ function PoemReader() {
             </div>
           </header>
 
-          <div className="mt-10 whitespace-pre-line text-[1.05rem] leading-[2] text-foreground/90 sm:text-lg">
+          <div className="mt-10 whitespace-pre-line text-[1.05rem] leading-normal text-foreground/90 sm:text-lg">
             {poem.body}
           </div>
         </article>

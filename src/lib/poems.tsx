@@ -9,6 +9,21 @@ export type Poem = {
 
 export const samplePoems: Poem[] = [
   {
+    id: "three-little-birds",
+    title: "Three Little Birds",
+    date: "2026-12-10",
+    body: `My sweetheart, I know life hasn’t been very kind to you recently and it’s been from one thing to the other. But I want you to know that this just a slingshot being drawn far back so that it gets a lot of momentum to go farther than anyone could think of.
+
+I think of the song Three Little Birds by Bob Marley that says, don’t worry about a think because every little thing is gunna be alright.
+
+I can’t promise that every little thing will be alright but I know that we will get damn close to it and I’m sure of it baby.
+
+So I hope you have a good day today and take it one step at a time, one foot in front of the other.
+
+I genuinely can’t wait to see the beautiful things life has in stock for you.
+I love you so much.`,
+  },
+  {
     id: "breath-slow",
     title: "Breath Slow",
     date: "2026-11-26",

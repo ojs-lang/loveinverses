@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BookHeart, Heart } from "lucide-react";
 import { useState } from "react";
+import { PoemEditor } from "@/components/poem-editor";
 import { formatPoemDate, usePoems } from "@/lib/poems";
 
 export const Route = createFileRoute("/")({
@@ -26,7 +27,7 @@ const floatingLove = [
 ];
 
 function Index() {
-  const { poems } = usePoems();
+  const { poems, savePoem } = usePoems();
   const [popped, setPopped] = useState<number | null>(null);
 
   return (
@@ -58,11 +59,12 @@ function Index() {
       </header>
 
       <section className="mx-auto max-w-2xl px-4 pt-8 sm:px-6">
-        <div className="mb-5">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Our collection</p>
             <h2 className="mt-1 text-2xl font-semibold">Love, in verses</h2>
           </div>
+          <PoemEditor onSave={savePoem} />
         </div>
 
         <div className="space-y-3">
